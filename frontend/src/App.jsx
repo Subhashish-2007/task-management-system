@@ -1,6 +1,8 @@
 
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
+import StatsCard from "./components/StatsCard";
+import RecentTasks from "./components/RecentTasks";
 
 function App() {
   return (
@@ -26,6 +28,37 @@ function App() {
             Welcome to your Task Management System.
           </p>
 
+          {/* Statistics Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+
+            <StatsCard
+              title="Total Tasks"
+              value={24}
+              description="All your tasks"
+              />
+
+            <StatsCard
+              title="To Do"
+              value={8}
+              description="Tasks waiting to start"
+              />
+
+            <StatsCard
+              title="In Progress"
+              value={10}
+              description="Tasks currently active"
+              />
+
+            <StatsCard
+              title="Completed"
+              value={6}
+              description="Successfully completed"
+              />
+
+          </div>
+
+            {/* Recent Tasks */}
+            <RecentTasks />
         </div>
 
       </main>
