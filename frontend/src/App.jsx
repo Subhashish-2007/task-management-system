@@ -1,10 +1,16 @@
-
+import { useState } from "react";
+import AddTask from "./components/AddTask";
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
 import StatsCard from "./components/StatsCard";
 import RecentTasks from "./components/RecentTasks";
 
 function App() {
+  const [showAddTask, setShowAddTask] = useState(false);
+  const [tasks, setTasks] = useState([]);
+  function handleAddTask(newTask) {
+    setTasks((prevTasks) => [newTask, ...prevTasks]);
+  }
   return (
     <div className="flex min-h-screen bg-slate-100">
 
@@ -19,14 +25,29 @@ function App() {
 
         {/* Dashboard content */}
         <div className="p-8">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-slate-800">
+                Dashboard
+              </h1>
 
-          <h1 className="text-3xl font-bold text-slate-800">
-            Dashboard
-          </h1>
-
-          <p className="text-slate-500 mt-2">
-            Welcome to your Task Management System.
-          </p>
+              <p className="text-slate-500 mt-2">
+                Welcome to your Task Management System.
+              </p>
+            </div>
+            <button
+              onClick={() => setShowAddTask(true)}
+              className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg font-medium"
+            >
+              + Add Task
+            </button>
+          </div>
+            {showAddTask && (
+              <AddTask
+                onClose={() => setShowAddTask(false)}
+                onAddTask={handleAddTask}
+              />
+            )}
 
           {/* Statistics Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
@@ -54,11 +75,10 @@ function App() {
               value={6}
               description="Successfully completed"
               />
-
-          </div>
-
+          </div> 
+           
             {/* Recent Tasks */}
-            <RecentTasks />
+            <RecentTasks tasks={tasks} />
         </div>
 
       </main>
