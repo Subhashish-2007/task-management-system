@@ -1,5 +1,4 @@
-
-function RecentTasks({ tasks }) {
+function RecentTasks({ tasks, onDeleteTask }) {
    
 
   return (
@@ -16,6 +15,7 @@ function RecentTasks({ tasks }) {
               <th className="py-3">Priority</th>
               <th className="py-3">Due Date</th>
               <th className="py-3">Status</th>
+              <th className="py-3">Action</th>
             </tr>
           </thead>
 
@@ -43,6 +43,14 @@ function RecentTasks({ tasks }) {
 
                     <td className="py-4 text-sm text-slate-600">
                       {task.status}
+                    </td>
+                    <td className="py-4">
+                      <button
+                        onClick={() => onDeleteTask(task.id)}
+                        className="text-red-600 hover:text-red-800 font-medium text-sm"
+                      >
+                        Delete
+                      </button>
                     </td>
                   </tr>
                 ))

@@ -11,6 +11,11 @@ function App() {
   function handleAddTask(newTask) {
     setTasks((prevTasks) => [newTask, ...prevTasks]);
   }
+  function handleDeleteTask(taskId) {
+    setTasks((prevTasks) =>
+      prevTasks.filter((task) => task.id !== taskId)
+    );
+  }
   return (
     <div className="flex min-h-screen bg-slate-100">
 
@@ -78,7 +83,10 @@ function App() {
           </div> 
            
             {/* Recent Tasks */}
-            <RecentTasks tasks={tasks} />
+            <RecentTasks
+              tasks={tasks}
+              onDeleteTask={handleDeleteTask}
+            />
         </div>
 
       </main>
