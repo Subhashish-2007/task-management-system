@@ -54,25 +54,25 @@ function App() {
 
             <StatsCard
               title="Total Tasks"
-              value={24}
+              value={tasks.length}
               description="All your tasks"
               />
 
             <StatsCard
               title="To Do"
-              value={8}
+              value={tasks.filter(task => task.status === "To Do").length}
               description="Tasks waiting to start"
               />
 
             <StatsCard
               title="In Progress"
-              value={10}
+              value={tasks.filter(task => task.status === "In Progress").length}
               description="Tasks currently active"
               />
 
             <StatsCard
               title="Completed"
-              value={6}
+              value={tasks.filter(task => task.status === "Completed").length}
               description="Successfully completed"
               />
           </div> 
