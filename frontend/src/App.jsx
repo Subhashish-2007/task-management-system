@@ -8,14 +8,33 @@ import RecentTasks from "./components/RecentTasks";
 function App() {
   const [showAddTask, setShowAddTask] = useState(false);
   const [tasks, setTasks] = useState([]);
+  const [editingTask, setEditingTask] = useState(null);
+
   function handleAddTask(newTask) {
     setTasks((prevTasks) => [newTask, ...prevTasks]);
   }
+
   function handleDeleteTask(taskId) {
     setTasks((prevTasks) =>
       prevTasks.filter((task) => task.id !== taskId)
     );
   }
+
+  function handleUpdateTask(updatedTask) {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === updatedTask.id ? updatedTask : task
+      )
+    );
+
+    setEditingTask(null);
+  }
+  
+  function handleEditTask(task) {
+    setEditingTask(task);
+    setShowAddTask(true);
+  }
+
   return (
     <div className="flex min-h-screen bg-slate-100">
 
@@ -41,7 +60,10 @@ function App() {
               </p>
             </div>
             <button
-              onClick={() => setShowAddTask(true)}
+              onClick={() =>{
+                setShowAddTask(true)
+                setEditingTask(null);
+              }}
               className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg font-medium"
             >
               + Add Task
@@ -49,8 +71,13 @@ function App() {
           </div>
             {showAddTask && (
               <AddTask
-                onClose={() => setShowAddTask(false)}
+                onClose={() =>{
+                  setShowAddTask(false);
+                  setEditingTask(null);
+                }}
                 onAddTask={handleAddTask}
+                initialTask={editingTask}
+                onUpdateTask={handleUpdateTask}
               />
             )}
 
@@ -86,6 +113,7 @@ function App() {
             <RecentTasks
               tasks={tasks}
               onDeleteTask={handleDeleteTask}
+              onEditTask={handleEditTask}
             />
         </div>
 

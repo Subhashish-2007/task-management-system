@@ -1,4 +1,4 @@
-function RecentTasks({ tasks, onDeleteTask }) {
+function RecentTasks({ tasks, onDeleteTask, onEditTask }) {
    
 
   return (
@@ -22,7 +22,7 @@ function RecentTasks({ tasks, onDeleteTask }) {
             <tbody>
               {tasks.length === 0 ? (
                 <tr>
-                  <td colSpan="4" className="text-center py-6 text-slate-400">
+                  <td colSpan="5" className="text-center py-6 text-slate-400">
                     No tasks added yet.
                   </td>
                 </tr>
@@ -45,13 +45,23 @@ function RecentTasks({ tasks, onDeleteTask }) {
                       {task.status}
                     </td>
                     <td className="py-4">
+                    <div className="flex items-center gap-3">
+                      <button
+                        onClick={() => onEditTask(task)}
+                        className="text-blue-600 hover:text-blue-800 font-medium text-sm"
+                      >
+                        Edit
+                      </button>
+
                       <button
                         onClick={() => onDeleteTask(task.id)}
                         className="text-red-600 hover:text-red-800 font-medium text-sm"
                       >
                         Delete
                       </button>
-                    </td>
+                    </div>
+                  </td>
+                    
                   </tr>
                 ))
               )}

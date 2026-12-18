@@ -1,12 +1,14 @@
 import { useState } from "react";
-function AddTask({ onClose, onAddTask }) {
-        const [formData, setFormData] = useState({
-            title: "",
-            description: "",
-            priority: "Low",
-            dueDate: "",
-            status: "To Do",
-        });
+function AddTask({ onClose, onAddTask, initialTask, onUpdateTask }) {
+        const [formData, setFormData] = useState(
+            initialTask || {
+                title: "",
+                description: "",
+                priority: "Low",
+                dueDate: "",
+                status: "To Do",
+            }
+        );
 
         function handleChange(e) {
             const { name, value } = e.target;
@@ -21,17 +23,21 @@ function AddTask({ onClose, onAddTask }) {
             e.preventDefault();
 
             if (!formData.title.trim()) {
-            alert("Please enter a task title");
-            return;
+                alert("Please enter a task title");
+                return;
             }
 
-            onAddTask({
-            ...formData,
-            id: Date.now(),
-            });
+            if (initialTask) {
+                onUpdateTask(formData);
+            } else {
+                onAddTask({
+                ...formData,
+                id: Date.now(),
+                });
+            }
 
             onClose();
-        }
+            }
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
 
@@ -39,7 +45,7 @@ function AddTask({ onClose, onAddTask }) {
 
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-xl font-bold text-slate-800">
-            Add New Task
+            {initialTask ? "Edit Task" : "Add New Task"}
           </h2>
 
           <button
@@ -96,36 +102,36 @@ function AddTask({ onClose, onAddTask }) {
               Due Date
             </label>
             <input
-              type="date" name="dueDate" value={formData.dueDate} onChange={handleChange}
-              className="w-full border border-slate-300 rounded-lg px-3 py-2"
+                type="date" name="dueDate" value={formData.dueDate} onChange={handleChange}
+                className="w-full border border-slate-300 rounded-lg px-3 py-2"
             />
           </div>
 
           <div>
             <label className="block text-sm font-medium mb-1">
-              Status
+                Status
             </label>
             <select name="status" value={formData.status} onChange={handleChange} className="w-full border border-slate-300 rounded-lg px-3 py-2">
-              <option value="To Do">To Do</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Completed">Completed</option>
+                <option value="To Do">To Do</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
             </select>
           </div>
 
           <div className="flex justify-end gap-3 pt-4">
             <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 border border-slate-300 rounded-lg"
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 border border-slate-300 rounded-lg"
             >
-              Cancel
+                Cancel
             </button>
 
             <button
-              type="submit"
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                type="submit"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
             >
-              Add Task
+                {initialTask ? "Save Changes" : "Add Task"}
             </button>
           </div>
 
