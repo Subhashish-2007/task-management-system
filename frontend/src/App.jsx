@@ -1,13 +1,23 @@
-import { useState } from "react";
-import AddTask from "./components/AddTask";
+import { useState, useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
+// Components
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
-import StatsCard from "./components/StatsCard";
-import RecentTasks from "./components/RecentTasks";
+//pages
+import MyTasks from "./pages/MyTasks";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   const [showAddTask, setShowAddTask] = useState(false);
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(() => {
+    try {
+      const savedTasks = localStorage.getItem("tasks");
+      return savedTasks ? JSON.parse(savedTasks) : [];
+    } catch (error) {
+      console.error("Failed to load tasks:", error);
+      return [];
+    }
+  });
   const [editingTask, setEditingTask] = useState(null);
 
   function handleAddTask(newTask) {
@@ -34,6 +44,9 @@ function App() {
     setEditingTask(task);
     setShowAddTask(true);
   }
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
 
   return (
     <div className="flex min-h-screen bg-slate-100">
@@ -48,74 +61,44 @@ function App() {
         <Navbar />
 
         {/* Dashboard content */}
-        <div className="p-8">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-slate-800">
-                Dashboard
-              </h1>
-
-              <p className="text-slate-500 mt-2">
-                Welcome to your Task Management System.
-              </p>
-            </div>
-            <button
-              onClick={() =>{
-                setShowAddTask(true)
-                setEditingTask(null);
-              }}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg font-medium"
-            >
-              + Add Task
-            </button>
-          </div>
-            {showAddTask && (
-              <AddTask
-                onClose={() =>{
-                  setShowAddTask(false);
-                  setEditingTask(null);
-                }}
-                onAddTask={handleAddTask}
-                initialTask={editingTask}
-                onUpdateTask={handleUpdateTask}
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Dashboard
+                tasks={tasks}
+                showAddTask={showAddTask}
+                setShowAddTask={setShowAddTask}
+                editingTask={editingTask}
+                setEditingTask={setEditingTask}
+                handleAddTask={handleAddTask}
+                handleUpdateTask={handleUpdateTask}
+                handleDeleteTask={handleDeleteTask}
+                handleEditTask={handleEditTask}
               />
-            )}
-
-          {/* Statistics Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
-
-            <StatsCard
-              title="Total Tasks"
-              value={tasks.length}
-              description="All your tasks"
+            }
+          />
+          <Route
+            path="/tasks"
+            element={
+              <MyTasks
+                tasks={tasks}
+                showAddTask={showAddTask}
+                setShowAddTask={setShowAddTask}
+                editingTask={editingTask}
+                setEditingTask={setEditingTask}
+                handleAddTask={handleAddTask}
+                handleUpdateTask={handleUpdateTask}
+                handleDeleteTask={handleDeleteTask}
+                handleEditTask={handleEditTask}
               />
-
-            <StatsCard
-              title="To Do"
-              value={tasks.filter(task => task.status === "To Do").length}
-              description="Tasks waiting to start"
-              />
-
-            <StatsCard
-              title="In Progress"
-              value={tasks.filter(task => task.status === "In Progress").length}
-              description="Tasks currently active"
-              />
-
-            <StatsCard
-              title="Completed"
-              value={tasks.filter(task => task.status === "Completed").length}
-              description="Successfully completed"
-              />
-          </div> 
-           
-            {/* Recent Tasks */}
-            <RecentTasks
-              tasks={tasks}
-              onDeleteTask={handleDeleteTask}
-              onEditTask={handleEditTask}
-            />
-        </div>
+            }
+          />
+          <Route
+            path="*"
+            element={<h1 className="p-8 text-2xl">Page Not Found</h1>}
+          />
+        </Routes>
 
       </main>
 
