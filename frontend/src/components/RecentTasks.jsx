@@ -33,8 +33,18 @@ function RecentTasks({ tasks, onDeleteTask, onEditTask }) {
                       {task.title}
                     </td>
 
-                    <td className="py-4 text-sm text-slate-600">
-                      {task.priority}
+                    <td className="py-4">
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                          task.priority === "High"
+                            ? "bg-red-100 text-red-700"
+                            : task.priority === "Medium"
+                            ? "bg-yellow-100 text-yellow-700"
+                            : "bg-green-100 text-green-700"
+                        }`}
+                      >
+                        {task.priority}
+                      </span>
                     </td>
 
                     <td className="py-4 text-sm text-slate-600">
@@ -42,7 +52,17 @@ function RecentTasks({ tasks, onDeleteTask, onEditTask }) {
                     </td>
 
                     <td className="py-4 text-sm text-slate-600">
-                      {task.status}
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                          task.status === "Completed"
+                            ? "bg-green-100 text-green-700"
+                            : task.status === "In Progress"
+                            ? "bg-blue-100 text-blue-700"
+                            : "bg-slate-100 text-slate-700"
+                        }`}
+                      >
+                        {task.status}
+                      </span>
                     </td>
                     <td className="py-4">
                     <div className="flex items-center gap-3">

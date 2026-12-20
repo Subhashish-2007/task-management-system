@@ -80,9 +80,10 @@ function Dashboard({
 
       {/* Recent Tasks */}
       <RecentTasks
-        tasks={tasks}
+        tasks={tasks.slice(0, 5)}
         onDeleteTask={handleDeleteTask}
         onEditTask={handleEditTask}
+        title="Recent Tasks"
       />
     </div>
   );
