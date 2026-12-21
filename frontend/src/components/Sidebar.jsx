@@ -1,8 +1,34 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
 
 function Sidebar() {
+  const [isOpen, setIsOpen] = useState(false);
   return (
-    <aside className="w-64 min-h-screen bg-slate-900 text-white p-6">
+    <>
+    {!isOpen && (
+      <button
+        onClick={() => setIsOpen(true)}
+        className="md:hidden fixed top-4 left-4 z-50 bg-slate-900 text-white p-2 rounded-lg"
+      >
+        ☰
+      </button>
+    )}
+    {isOpen && (
+      <div
+        onClick={() => setIsOpen(false)}
+        className="fixed inset-0 bg-black/40 z-30 md:hidden"
+      />
+    )}
+    <aside
+      className={`fixed md:static top-0 left-0 z-40 w-64 min-h-screen bg-slate-900 text-white p-6 transform transition-transform duration-300
+      ${isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}
+    >
+      <button
+        onClick={() => setIsOpen(false)}
+        className="md:hidden absolute top-5 right-5 text-white text-2xl"
+      >
+        ✕
+      </button>
 
       {/* Logo */}
       <h1 className="text-2xl font-bold mb-10">
@@ -16,6 +42,7 @@ function Sidebar() {
             <NavLink
               to="/"
               end
+              onClick={() => setIsOpen(false)}
               className={({ isActive }) =>
                 `block p-3 rounded-lg cursor-pointer ${
                   isActive
@@ -31,6 +58,7 @@ function Sidebar() {
           <li>
             <NavLink
               to="/tasks"
+              onClick={() => setIsOpen(false)}
               className={({ isActive }) =>
                 `block p-3 rounded-lg cursor-pointer ${
                   isActive
@@ -46,6 +74,7 @@ function Sidebar() {
           <li>
             <NavLink
               to="/calendar"
+              onClick={() => setIsOpen(false)}
               className={({ isActive }) =>
                 `block p-3 rounded-lg cursor-pointer ${
                   isActive
@@ -61,6 +90,7 @@ function Sidebar() {
           <li>
             <NavLink
               to="/settings"
+              onClick={() => setIsOpen(false)}
               className={({ isActive }) =>
                 `block p-3 rounded-lg cursor-pointer ${
                   isActive
@@ -76,6 +106,7 @@ function Sidebar() {
       </nav>
 
     </aside>
+    </>
   );
 }
 

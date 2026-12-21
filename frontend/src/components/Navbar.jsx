@@ -5,7 +5,7 @@ function Navbar() {
 
       {/* Page title */}
       <div>
-        <h1 className="text-xl font-bold text-slate-800">
+        <h1 className="pl-16 md:pl-6 text-xl font-bold text-slate-800">
           My Workspace
         </h1>
 
