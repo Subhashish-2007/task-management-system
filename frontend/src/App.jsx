@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 // Components
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
+import KanbanBoard from "./components/KanbanBoard";
 //pages
 import MyTasks from "./pages/MyTasks";
 import Dashboard from "./pages/Dashboard";
@@ -49,13 +50,13 @@ function App() {
   }, [tasks]);
 
   return (
-    <div className="flex min-h-screen bg-slate-100">
+    <div className="flex h-screen overflow-hidden bg-slate-100">
 
       {/* Sidebar */}
       <Sidebar />
 
       {/* Main content */}
-      <main className="flex-1 min-w-0 w-full">
+      <main className="flex-1 min-w-0 w-full h-screen overflow-y-auto">
 
         {/* Navbar */}
         <Navbar />
@@ -91,6 +92,15 @@ function App() {
                 handleUpdateTask={handleUpdateTask}
                 handleDeleteTask={handleDeleteTask}
                 handleEditTask={handleEditTask}
+              />
+            }
+          />
+          <Route
+            path="/kanban"
+            element={
+              <KanbanBoard
+                tasks={tasks}
+                onUpdateTask={handleUpdateTask}
               />
             }
           />

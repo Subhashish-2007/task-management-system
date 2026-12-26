@@ -20,7 +20,7 @@ function Sidebar() {
       />
     )}
     <aside
-      className={`fixed md:static top-0 left-0 z-40 w-64 min-h-screen bg-slate-900 text-white p-6 transform transition-transform duration-300
+      className={`fixed md:static top-0 left-0 z-40 w-64 h-screen overflow-y-auto shrink-0 bg-slate-900 text-white p-6 transform transition-transform duration-300
       ${isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}
     >
       <button
@@ -68,6 +68,22 @@ function Sidebar() {
               }
             >
               My Tasks
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink
+              to="/kanban"
+              onClick={() => setIsOpen(false)}
+              className={({ isActive }) =>
+                `block p-3 rounded-lg cursor-pointer ${
+                  isActive
+                    ? "bg-blue-600 text-white"
+                    : "hover:bg-slate-700"
+                }`
+              }
+            >
+              Kanban Board
             </NavLink>
           </li>
 
