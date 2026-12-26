@@ -63,8 +63,8 @@ function MyTasks({
         return 0;
     });
     return (
-        <div className="p-8">
-        <div className="flex items-center justify-between">
+        <div className="p-4 sm:p-6 lg:p-8">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
             <h1 className="text-3xl font-bold text-slate-800">
                 My Tasks
@@ -79,7 +79,7 @@ function MyTasks({
                 setShowAddTask(true);
                 setEditingTask(null);
             }}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg font-medium"
+            className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg font-medium"
             >
             + Add Task
             </button>
@@ -93,12 +93,12 @@ function MyTasks({
                 className="w-full p-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
             />
         </div>
-        <div className="flex flex-wrap gap-4 mt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
         {/* Status Filter */}
             <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="p-3 border border-slate-300 rounded-lg bg-white"
+                className="w-full min-w-0 p-3 border border-slate-300 rounded-lg bg-white"
             >
                 <option value="All">All Status</option>
                 <option value="To Do">To Do</option>
@@ -110,7 +110,7 @@ function MyTasks({
             <select
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
-                className="p-3 border border-slate-300 rounded-lg bg-white"
+                className="w-full min-w-0 p-3 border border-slate-300 rounded-lg bg-white"
             >
                 <option value="All">All Priorities</option>
                 <option value="Low">Low</option>
@@ -121,7 +121,7 @@ function MyTasks({
             <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="p-3 border border-slate-300 rounded-lg bg-white"
+                className="w-full min-w-0 p-3 border border-slate-300 rounded-lg bg-white"
             >
                 <option value="newest">Newest First</option>
                 <option value="oldest">Oldest First</option>

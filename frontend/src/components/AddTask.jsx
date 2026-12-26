@@ -39,9 +39,9 @@ function AddTask({ onClose, onAddTask, initialTask, onUpdateTask }) {
             onClose();
             }
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
 
-      <div className="bg-white w-full max-w-lg rounded-xl p-6">
+      <div className="bg-white w-full max-w-lg rounded-xl p-4 sm:p-6 my-auto">
 
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-xl font-bold text-slate-800">
@@ -118,11 +118,11 @@ function AddTask({ onClose, onAddTask, initialTask, onUpdateTask }) {
             </select>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-4">
             <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 border border-slate-300 rounded-lg"
+                className="w-full sm:w-auto px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
             >
                 Cancel
             </button>

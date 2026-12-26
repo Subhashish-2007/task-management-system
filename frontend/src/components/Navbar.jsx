@@ -1,11 +1,11 @@
 
 function Navbar() {
   return (
-    <header className="flex items-center justify-between bg-white px-8 py-4 border-b border-slate-200">
+    <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white px-4 sm:px-8 py-4 border-b border-slate-200">
 
       {/* Page title */}
-      <div>
-        <h1 className="pl-16 md:pl-6 text-xl font-bold text-slate-800">
+      <div className="pl-12 sm:pl-0"> 
+        <h1 className="text-xl font-bold text-slate-800">
           My Workspace
         </h1>
 
@@ -15,14 +15,8 @@ function Navbar() {
       </div>
 
       {/* Right section */}
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-4">
 
-        {/* Search */}
-        <input
-          type="text"
-          placeholder="Search tasks..."
-          className="border border-slate-300 rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
-        />
 
         {/* Notifications */}
         <button className="text-xl hover:text-blue-600">

@@ -1,14 +1,14 @@
-function RecentTasks({ tasks, onDeleteTask, onEditTask }) {
+function RecentTasks({ tasks, onDeleteTask, onEditTask, title = "Recent Tasks" }) {
    
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 mt-8 p-6">
+    <div className="bg-white rounded-xl border border-slate-200 mt-8 p-4 sm:p-6">
       <h2 className="text-xl font-bold text-slate-800 mb-6">
-        Recent Tasks
+        {title}
       </h2>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-left">
+        <table className="w-full min-w-[600px] text-left">
           <thead>
             <tr className="text-sm text-slate-500 border-b border-slate-200">
               <th className="py-3">Task</th>
@@ -29,7 +29,7 @@ function RecentTasks({ tasks, onDeleteTask, onEditTask }) {
               ) : (
                 tasks.map((task) => (
                   <tr key={task.id} className="border-b border-slate-100">
-                    <td className="py-4 font-medium text-slate-700">
+                    <td className="py-4 pr-4 font-medium text-slate-700 whitespace-nowrap">
                       {task.title}
                     </td>
 
@@ -47,7 +47,7 @@ function RecentTasks({ tasks, onDeleteTask, onEditTask }) {
                       </span>
                     </td>
 
-                    <td className="py-4 text-sm text-slate-600">
+                    <td className="py-4 text-sm text-slate-600 whitespace-nowrap">
                       {task.dueDate}
                     </td>
 

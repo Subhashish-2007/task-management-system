@@ -15,9 +15,9 @@ function Dashboard({
     handleEditTask,
 }) {
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       {/* Dashboard Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-slate-800">
             Dashboard
@@ -32,7 +32,7 @@ function Dashboard({
             setShowAddTask(true);
             setEditingTask(null);
           }}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg font-medium"
+          className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg font-medium"
         >
           + Add Task
         </button>
