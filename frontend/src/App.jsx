@@ -7,6 +7,7 @@ import KanbanBoard from "./components/KanbanBoard";
 //pages
 import MyTasks from "./pages/MyTasks";
 import Dashboard from "./pages/Dashboard";
+import Calendar from "./pages/Calendar";
 
 function App() {
   const [showAddTask, setShowAddTask] = useState(false);
@@ -104,6 +105,7 @@ function App() {
               />
             }
           />
+          <Route path="/calendar" element={<Calendar />} />
           <Route
             path="*"
             element={<h1 className="p-8 text-2xl">Page Not Found</h1>}
